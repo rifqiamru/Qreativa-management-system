@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Qreativa brand: oranye-merah #E4572E · teal #2E8077 · cocoa #3B1F0F · krem #FFF4E3.
+   --primary is a slightly deeper orange so white button text meets WCAG AA (4.5:1). */
+:root {
+  --background: #fffbf5;
+  --foreground: #3b1f0f;
+  --card: #ffffff;
+  --card-foreground: #3b1f0f;
+  --popover: #ffffff;
+  --popover-foreground: #3b1f0f;
+  --brand: #e4572e;
+  --primary: #c9471f;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f2f0;
+  --secondary-foreground: #1f5e57;
+  --teal: #2e8077;
+  --cocoa: #3b1f0f;
+  --cream: #fff4e3;
+  --muted: #f6eee2;
+  --muted-foreground: #7a5e4e;
+  --accent: #fde9e1;
+  --accent-foreground: #9e3416;
+  --destructive: #c0262d;
+  --success: #2f7d4e;
+  --warning: #d99a1e;
+  --warning-foreground: #7a4e05;
+  --info: #2f6fa8;
+  --border: #eadfd0;
+  --input: #dfd1bf;
+  --ring: #e4572e;
+  --sidebar: #fff4e3;
+  --chart-1: #e4572e;
+  --chart-2: #008a7a;
+  --chart-3: #9a6a48;
+  --chart-4: #d99a1e;
+  --chart-5: #5f87b0;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #171009;
+  --foreground: #fff4e3;
+  --card: #21160e;
+  --card-foreground: #fff4e3;
+  --popover: #25190f;
+  --popover-foreground: #fff4e3;
+  --brand: #ee6a43;
+  --primary: #ee6a43;
+  --primary-foreground: #1a0d05;
+  --secondary: #16302c;
+  --secondary-foreground: #9ed8cf;
+  --teal: #55b8ac;
+  --muted: #2c1f15;
+  --muted-foreground: #c9b6a3;
+  --accent: #3a2014;
+  --accent-foreground: #ffb79f;
+  --destructive: #f0656b;
+  --success: #5cc08a;
+  --warning: #f0b544;
+  --warning-foreground: #f6cf7e;
+  --info: #79b0e0;
+  --border: #3a2a1f;
+  --input: #4a372a;
+  --ring: #ee6a43;
+  --sidebar: #1d130c;
+  --chart-1: #ee6a43;
+  --chart-2: #14a898;
+  --chart-3: #c79a74;
+  --chart-4: #f0b544;
+  --chart-5: #79b0e0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-teal: var(--teal);
+  --color-cocoa: var(--cocoa);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* ---------- Printable documents (quotation) ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #1f130a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
